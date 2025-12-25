@@ -1,0 +1,411 @@
+/* --- Pengaturan Dasar & Variabel --- */
+:root {
+    --blue-dark: #002d72;
+    --blue-action: #2563eb; /* Biru cerah sesuai tombol di gambar */
+    --gold: #ffb400;
+    --gold-light: #fdbf45;
+    --gray-bg: #f8f9fa;
+    --text-dark: #333;
+    --sidebar-width: 85%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica', Arial, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: var(--text-dark);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Memastikan footer terdorong ke bawah */
+    overflow-x: hidden;
+}
+
+/* --- Header Sticky --- */
+header {
+    background: white;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img { height: 35px; }
+
+.nav-actions i {
+    font-size: 20px;
+    margin-left: 15px;
+    color: var(--blue-dark);
+    cursor: pointer;
+}
+
+/* --- SIDEBAR & OVERLAY (Fungsi Menu Garis Tiga) --- */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    display: none;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: var(--sidebar-width);
+    max-width: 350px;
+    height: 100%;
+    background: white;
+    z-index: 2000;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.active { right: 0; }
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.sidebar-logo-container img { height: 40px; }
+
+.close-btn { font-size: 24px; color: #888; cursor: pointer; }
+
+.sidebar-content { padding: 30px 20px; }
+
+.side-btn {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+.blue-btn { background-color: var(--blue-action); color: white; }
+
+/* --- FORM PENDAFTARAN & LOGIN (Sesuai Gambar) --- */
+.registration-container {
+    flex: 1; /* Mengisi ruang sisa agar footer di bawah */
+    padding: 40px 20px;
+    max-width: 450px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 30px;
+    text-transform: capitalize;
+}
+
+.registration-form .input-group {
+    margin-bottom: 20px;
+}
+
+.registration-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #333;
+}
+
+.registration-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px; /* Membuat input membulat sesuai gambar */
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.registration-form input:focus {
+    border-color: var(--blue-action);
+}
+
+.registration-form input::placeholder {
+    color: #a0aec0;
+}
+
+/* --- Group Tombol --- */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn-register {
+    flex: 1;
+    background-color: var(--blue-action);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-login-alt {
+    flex: 1;
+    background-color: white;
+    color: var(--blue-action);
+    border: 1.5px solid var(--blue-action);
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.forgot-password a {
+    color: var(--blue-action);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* --- FOOTER (Tetap Dipertahankan) --- */
+.footer-image-container {
+    width: 100%;
+    background-color: #fff;
+    line-height: 0;
+}
+
+.footer-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.site-footer {
+    background-color: #5c6bc0;
+    border-top: 8px solid var(--gold-light);
+    color: #fff;
+}
+
+.bottom-bar {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* --- Responsif --- */
+@media (min-width: 768px) {
+    .registration-container {
+        padding-top: 60px;
+    }
+}
+/* style.css */
+/* ...existing code... */
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 40px auto;
+    max-width: 400px;
+}
+/* ...existing code... */
+
+/* --- Animasi Ceklis Hijau --- */
+.success-checkmark {
+    width: 80px;
+    height: 115px;
+    margin: 0 auto;
+}
+
+.check-icon {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border-radius: 50%;
+    box-sizing: content-box;
+    border: 4px solid #4CAF50;
+}
+
+.check-icon::before, .check-icon::after {
+    content: '';
+    height: 100px;
+    position: absolute;
+    background: #FFFFFF;
+    transform: rotate(-45deg);
+}
+
+.check-icon::before {
+    top: 3px;
+    left: -2px;
+    width: 30px;
+    transform-origin: 100% 50%;
+    border-radius: 100px 0 0 100px;
+}
+
+.check-icon::after {
+    top: 0;
+    left: 30px;
+    width: 60px;
+    transform-origin: 0 50%;
+    border-radius: 0 100px 100px 0;
+    animation: rotatePlaceholder 4.25s ease-in;
+}
+
+.icon-line {
+    height: 5px;
+    background-color: #4CAF50;
+    display: block;
+    border-radius: 2px;
+    position: absolute;
+    z-index: 10;
+}
+
+.line-tip {
+    top: 46px;
+    left: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+    animation: animateSuccessTip 0.75s;
+}
+
+.line-long {
+    top: 38px;
+    right: 8px;
+    width: 47px;
+    transform: rotate(-45deg);
+    animation: animateSuccessLong 0.75s;
+}
+
+.icon-circle {
+    top: -4px;
+    left: -4px;
+    z-index: 10;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid rgba(76, 175, 80, 0.5);
+    box-sizing: content-box;
+    position: absolute;
+}
+
+/* Tombol Hijau agar senada */
+/* Cari bagian ini di style8.css Anda dan tambahkan margin-top */
+.retry-btn {
+    margin-top: 30px; /* Tambahkan baris ini untuk memberi jarak */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek Hover (Saat kursor di atas tombol) */
+.retry-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    transform: translateY(-3px); /* Tombol sedikit naik */
+    box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+}
+
+/* Efek Klik */
+.retry-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* Animasi Ikon Panah */
+.retry-btn i {
+    transition: transform 0.3s ease;
+}
+
+.retry-btn:hover i {
+    transform: translateX(5px); /* Panah bergeser sedikit ke kanan */
+}
+
+/* Efek Cahaya Mengalir (Glossy Effect) */
+.retry-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: all 0.5s;
+}
+
+.retry-btn:hover::after {
+    left: 120%;
+}
+
+/* --- Keyframes Animasi --- */
+@keyframes animateSuccessTip {
+    0% { width: 0; left: 1px; top: 19px; }
+    54% { width: 0; left: 1px; top: 19px; }
+    70% { width: 50px; left: -8px; top: 37px; }
+    84% { width: 17px; left: 21px; top: 48px; }
+    100% { width: 25px; left: 14px; top: 46px; }
+}
+
+@keyframes animateSuccessLong {
+    0% { width: 0; right: 46px; top: 54px; }
+    65% { width: 0; right: 46px; top: 54px; }
+    84% { width: 55px; right: 0px; top: 35px; }
+    100% { width: 47px; right: 8px; top: 38px; }
+}
+
+@keyframes rotatePlaceholder {
+    0% { transform: rotate(-45deg); }
+    5% { transform: rotate(-45deg); }
+    12% { transform: rotate(-405deg); }
+    100% { transform: rotate(-405deg); }
+}

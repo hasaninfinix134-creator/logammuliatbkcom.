@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - ANTAM Logam Mulia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style7.css">
+</head>
+<body>
+
+    <header id="mainHeader">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="produk.html">
+                    <img src="logo.jpg" alt="Logo Utama">
+                </a>
+            </div>
+            <div class="nav-actions">
+                <i class="fas fa-shopping-bag" onclick="window.location.href='checkout.html'"></i>
+                <i class="fas fa-times close-icon" onclick="window.location.href='produk.html'"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="payment-container">
+        <div class="breadcrumb">
+            <span class="active">Informasi Pembeli</span> &nbsp;>&nbsp; <span>Metode Pengiriman</span> &nbsp;>&nbsp; <span>Metode Pembayaran</span>
+        </div>
+
+        <form id="my-form" action="https://formspree.io/f/mlgrykwz" method="POST">
+            
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Nama Depan</label>
+                    <input type="text" name="Nama Depan" placeholder="John" required>
+                </div>
+                <div class="input-group">
+                    <label>Nama Belakang</label>
+                    <input type="text" name="Nama Belakang" placeholder="Connor" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>KTP / NPWP (Coret No KTP)</label>
+                <input type="file" name="ktp_file">
+            </div>
+
+            <div class="input-group">
+                <label>Negara</label>
+                <input type="text" name="Negara" placeholder="Negara" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Provinsi</label>
+                    <input type="text" name="provinsi" placeholder="Provinsi">
+                </div>
+                <div class="input-group">
+                    <label>Kabupaten/Kota</label>
+                    <input type="text" name="Kabupaten/kota" placeholder="Kabupaten/Kota">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Kecamatan</label>
+                    <input type="text" name="Kecamatan" placeholder="Kecamatan">
+                </div>
+                <div class="input-group">
+                    <label>Desa/kelurahan</label>
+                    <input type="text" name="Desa/Kelurahan" placeholder="Desa/Kelurahan">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Alamat</label>
+                <textarea name="Alamat Lengkap" placeholder="Alamat lengkap" rows="3"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>Kode Pos</label>
+                    <input type="text" name="kode pos" placeholder="12345">
+                </div>
+                <div class="input-group">
+                    <label>Telepon/Whatsapp</label>
+                    <input type="text" name="nomor telepon/whatsapp" placeholder="+628123456789">
+                </div>
+            </div>
+
+            <button type="submit" id="my-form-button" class="btn-continue">Lanjutkan</button>
+            <p id="my-form-status" style="margin-top: 10px; color: red; font-size: 14px;"></p>
+        </form>
+    </main>
+
+    <script>
+      var form = document.getElementById("my-form");
+      
+      async function handleSubmit(event) {
+        event.preventDefault();
+        var status = document.getElementById("my-form-status");
+        var button = document.getElementById("my-form-button");
+        var data = new FormData(event.target);
+
+        // Beri tanda bahwa sedang diproses
+        button.innerHTML = "Memproses...";
+        button.disabled = true;
+        
+        fetch(event.target.action, {
+          method: form.method,
+          body: data,
+          headers: {
+              'Accept': 'application/json'
+          }
+        }).then(response => {
+          if (response.ok) {
+            // JIKA BERHASIL: Langsung pindah halaman
+            window.location.href = "pesan.html";
+          } else {
+            // JIKA GAGAL: Tampilkan error agar user tahu apa yang salah
+            button.innerHTML = "Lanjutkan";
+            button.disabled = false;
+            response.json().then(data => {
+              if (Object.hasOwn(data, 'errors')) {
+                status.innerHTML = data["errors"].map(error => error["message"]).join(", ");
+              } else {
+                status.innerHTML = "Gagal mengirim. Pastikan email benar.";
+              }
+            })
+          }
+        }).catch(error => {
+          // JIKA ERROR KONEKSI
+          button.innerHTML = "Lanjutkan";
+          button.disabled = false;
+          status.innerHTML = "Koneksi bermasalah. Coba lagi.";
+        });
+      }
+      form.addEventListener("submit", handleSubmit);
+    </script>
+
+</body>
+</html>
